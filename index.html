@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- htmlaunch:enhanced:v2 -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22hsl(165%2C72%25%2C58%25)%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22hsl(195%2C72%25%2C44%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22ui-sans-serif%2Csystem-ui%2C-apple-system%2CSegoe%20UI%2Csans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#3b7b14">
+<meta name="description" content="Safety Superstars! — Class 2 Interactive Game | deployed with HTMLaunch">
+<link rel="canonical" href="https://Macthesmalwa.github.io/safety-superstars-class-2-interactive-ga/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Safety Superstars! — Class 2 Interactive Game">
+<meta property="og:title" content="Safety Superstars! — Class 2 Interactive Game">
+<meta property="og:description" content="Safety Superstars! — Class 2 Interactive Game | deployed with HTMLaunch">
+<meta property="og:url" content="https://Macthesmalwa.github.io/safety-superstars-class-2-interactive-ga/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Fsafety-superstars-class-2-interactive-ga%2F?w=1200&h=630">
+<meta property="og:image:alt" content="Safety Superstars! — Class 2 Interactive Game">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Safety Superstars! — Class 2 Interactive Game">
+<meta name="twitter:description" content="Safety Superstars! — Class 2 Interactive Game | deployed with HTMLaunch">
+<meta name="twitter:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Fsafety-superstars-class-2-interactive-ga%2F?w=1200&h=630">
+<meta name="twitter:image:alt" content="Safety Superstars! — Class 2 Interactive Game">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safety Superstars! — Class 2 Interactive Game</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap');
+
+  :root {
+    --bg-grad-1: #1e1b4b;
+    --bg-grad-2: #312e81;
+    --card-bg: #1e293b;
+    --card-border: #38bdf8;
+    --text-main: #f8fafc;
+    --text-muted: #cbd5e1;
+    --safe-green: #22c55e;
+    --unsafe-red: #ef4444;
+    --gold: #facc15;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  body {
+    font-family: 'Fredoka', 'Comic Sans MS', sans-serif;
+    background: radial-gradient(circle at top, var(--bg-grad-2), var(--bg-grad-1));
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    overflow-x: hidden;
+  }
+
+  .game-wrapper {
+    width: 100%;
+    max-width: 760px;
+    background: var(--card-bg);
+    border: 4px solid var(--card-border);
+    border-radius: 28px;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 25px rgba(56, 189, 248, 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    background: rgba(15, 23, 42, 0.85);
+    border: 2px solid #475569;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .badge.stars {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .badge.streak {
+    border-color: #fb923c;
+    color: #fb923c;
+  }
+
+  .sound-btn {
+    background: #334155;
+    color: #ffffff;
+    border: 2px solid #64748b;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  .sound-btn:hover {
+    transform: scale(1.06);
+  }
+
+  .progress-container {
+    width: 100%;
+    height: 16px;
+    background: #0f172a;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 22px;
+    border: 2px solid #334155;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #a855f7, #facc15);
+    border-radius: 999px;
+    transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .screen {
+    display: none;
+    text-align: center;
+    animation: popIn 0.4s ease;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.92); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  .hero-emoji {
+    font-size: 5rem;
+    margin-bottom: 10px;
+    display: inline-block;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  h1 {
+    font-size: 2.4rem;
+    color: var(--gold);
+    text-shadow: 0 4px 0 #b45309;
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  .zone-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .zone-pill {
+    background: #0f172a;
+    border: 2px solid #38bdf8;
+    padding: 8px 14px;
+    border-radius: 16px;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .btn-primary {
+    background: linear-gradient(180deg, #4ade80, #16a34a);
+    color: #052e16;
+    border: none;
+    border-bottom: 6px solid #14532d;
+    padding: 16px 40px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: inherit;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: all 0.15s;
+    box-shadow: 0 10px 20px rgba(34, 197, 94, 0.35);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+  }
+
+  .btn-primary:active {
+    transform: translateY(3px);
+    border-bottom-width: 2px;
+  }
+
+  .zone-tag {
+    display: inline-block;
+    background: linear-gradient(90deg, #6366f1, #ec4899);
+    color: #ffffff;
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  .scene-card {
+    background: #0f172a;
+    border: 3px solid #334155;
+    border-radius: 24px;
+    padding: 24px 18px;
+    margin-bottom: 22px;
+  }
+
+  .scene-emoji {
+    font-size: 4.5rem;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .question-text {
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #ffffff;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .options-grid.two-col {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (max-width: 560px) {
+    .options-grid.two-col {
+      grid-template-columns: 1fr;
+    }
+    h1 { font-size: 1.9rem; }
+    .question-text { font-size: 1.3rem; }
+  }
+
+  .option-btn {
+    background: #334155;
+    color: #f8fafc;
+    border: 3px solid #475569;
+    border-bottom-width: 6px;
+    border-radius: 20px;
+    padding: 16px 20px;
+    font-family: inherit;
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: #3b82f6;
+    border-color: #93c5fd;
+    transform: translateY(-2px);
+  }
+
+  .option-btn.safe-style {
+    background: #14532d;
+    border-color: #22c55e;
+  }
+
+  .option-btn.safe-style:hover:not(:disabled) {
+    background: #16a34a;
+  }
+
+  .option-btn.unsafe-style {
+    background: #7f1d1d;
+    border-color: #ef4444;
+  }
+
+  .option-btn.unsafe-style:hover:not(:disabled) {
+    background: #dc2626;
+  }
+
+  .option-btn.correct {
+    background: #22c55e !important;
+    border-color: #bbf7d0 !important;
+    color: #052e16 !important;
+    transform: scale(1.03);
+  }
+
+  .option-btn.wrong {
+    background: #ef4444 !important;
+    border-color: #fecaca !important;
+    color: #ffffff !important;
+    animation: shake 0.4s;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+
+  .feedback-box {
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 20px;
+    display: none;
+    animation: popIn 0.3s ease;
+  }
+
+  .feedback-box.show {
+    display: block;
+  }
+
+  .feedback-box.good {
+    background: rgba(34, 197, 94, 0.2);
+    border: 3px solid #22c55e;
+  }
+
+  .feedback-box.try-again {
+    background: rgba(250, 204, 21, 0.18);
+    border: 3px solid #facc15;
+  }
+
+  .compliment-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .feedback-box.good .compliment-title {
+    color: #4ade80;
+  }
+
+  .feedback-box.try-again .compliment-title {
+    color: #fde047;
+  }
+
+  .rule-tip {
+    font-size: 1.15rem;
+    color: #f1f5f9;
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+
+  .next-btn {
+    background: linear-gradient(180deg, #38bdf8, #0284c7);
+    color: #082f49;
+    border: none;
+    border-bottom: 5px solid #0369a1;
+    padding: 12px 30px;
+    font-family: inherit;
+    font-size: 1.25rem;
+    font-weight: 700;
+    border-radius: 18px;
+    cursor: pointer;
+  }
+
+  .next-btn:hover {
+    filter: brightness(1.1);
+  }
+
+  .trophy {
+    font-size: 6rem;
+    animation: bounce 1.5s infinite;
+  }
+
+  .final-score {
+    font-size: 2rem;
+    color: var(--gold);
+    margin: 12px 0;
+    font-weight: 700;
+  }
+
+  .certificate {
+    background: linear-gradient(135deg, #0f172a, #1e1b4b);
+    border: 4px dashed var(--gold);
+    border-radius: 24px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  #confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="game-wrapper">
+  <div class="top-bar">
+    <div class="badge stars">⭐ Stars: <span id="score-val">0</span></div>
+    <div class="badge streak">🔥 Streak: <span id="streak-val">0</span></div>
+    <button type="button" class="sound-btn" id="sound-toggle" onclick="toggleSound()">🔊 Sound: ON</button>
+  </div>
+
+  <div class="progress-container">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <!-- 1. START SCREEN -->
+  <div class="screen active" id="start-screen">
+    <div class="hero-emoji">🦸‍♂️🛡️🦸‍♀️</div>
+    <h1>Safety Superstars!</h1>
+    <p class="subtitle">Help our friends stay safe at Home, School, Playground, Road, Vehicles &amp; Swimming Pool!</p>
+    <div class="zone-pills">
+      <span class="zone-pill">🏠 At Home</span>
+      <span class="zone-pill">🏫 In School</span>
+      <span class="zone-pill">🛝 Playground</span>
+      <span class="zone-pill">🚦 On the Road</span>
+      <span class="zone-pill">🚌 In Vehicles</span>
+      <span class="zone-pill">🏊 Swimming Pool</span>
+    </div>
+    <button type="button" class="btn-primary" onclick="startGame()">Let's Play! 🚀</button>
+  </div>
+
+  <!-- 2. GAMEPLAY SCREEN -->
+  <div class="screen" id="game-screen">
+    <div class="zone-tag" id="zone-tag">🏠 AT HOME</div>
+    <div class="scene-card">
+      <span class="scene-emoji" id="scene-emoji">🔪✂️</span>
+      <div class="question-text" id="question-text">Loading question...</div>
+    </div>
+
+    <div class="options-grid" id="options-grid"></div>
+
+    <div class="feedback-box" id="feedback-box">
+      <div class="compliment-title" id="compliment-title">Awesome!</div>
+      <div class="rule-tip" id="rule-tip">Safety rule explanation goes here.</div>
+      <button type="button" class="next-btn" id="next-btn" onclick="nextQuestion()">Next Challenge ➡️</button>
+    </div>
+  </div>
+
+  <!-- 3. END SCREEN -->
+  <div class="screen" id="end-screen">
+    <div class="trophy">🏆</div>
+    <h1 id="end-title">Super Safety Champion!</h1>
+    <div class="final-score" id="final-score">You earned 0 out of 12 Stars! ⭐</div>
+    <div class="certificate">
+      <p style="font-size: 1.3rem; color: #38bdf8; font-weight: 700;">🌟 OFFICIAL SAFETY SUPERSTAR BADGE 🌟</p>
+      <p id="end-compliment" style="font-size: 1.15rem; margin-top: 10px; line-height: 1.5; color: #e2e8f0;">
+        Wow! You know all the safety rules to keep yourself and your friends safe every day!
+      </p>
+    </div>
+    <button type="button" class="btn-primary" onclick="startGame()">Play Again 🔄</button>
+  </div>
+</div>
+
+<script>
+  // --- WEB AUDIO API SOUND SYNTHESIZER ---
+  let audioCtx = null;
+  let soundEnabled = true;
+
+  function initAudio() {
+    if (!audioCtx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) {
+        audioCtx = new AudioContextClass();
+      }
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    const btn = document.getElementById('sound-toggle');
+    btn.textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+    if (soundEnabled) {
+      initAudio();
+      playClickSound();
+    }
+  }
+
+  function playTone(freq, type, duration, delay = 0, vol = 0.2) {
+    if (!soundEnabled) return;
+    initAudio();
+    if (!audioCtx) return;
+
+    const now = audioCtx.currentTime + delay;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(vol, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  function playClickSound() {
+    playTone(520, 'sine', 0.1, 0, 0.15);
+  }
+
+  function playCorrectSound() {
+    playTone(523.25, 'triangle', 0.18, 0, 0.25);
+    playTone(659.25, 'triangle', 0.18, 0.1, 0.25);
+    playTone(783.99, 'triangle', 0.18, 0.2, 0.25);
+    playTone(1046.50, 'sine', 0.45, 0.3, 0.3);
+  }
+
+  function playWrongSound() {
+    playTone(300, 'sine', 0.2, 0, 0.2);
+    playTone(240, 'sine', 0.3, 0.18, 0.2);
+  }
+
+  function playFanfareSound() {
+    const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+    const times = [0, 0.12, 0.24, 0.36, 0.55, 0.7];
+    notes.forEach((n, i) => playTone(n, 'triangle', 0.35, times[i], 0.28));
+  }
+
+  // --- COMPLIMENTS FOR CLASS 2 STUDENTS ---
+  const goodCompliments = [
+    "🌟 Super Job, Safety Star!",
+    "🎉 Hooray! You are so smart!",
+    "👏 Brilliant answer! Keep shining!",
+    "🦸‍♂️ Wow! Just like a true Safety Hero!",
+    "🌈 Fantastic! You nailed it!",
+    "⭐ Amazing thinking! High five!"
+  ];
+
+  const gentleEncouragements = [
+    "💛 Nice try! Let's learn this rule together:",
+    "🌟 Almost! Remember this important tip:",
+    "🤗 Good effort! Here is the safe way:"
+  ];
+
+  // --- CHAPTER 7: SAFETY RULES QUESTIONS ---
+  const questions = [
+    {
+      zone: "🏠 AT HOME",
+      emoji: "🔪✂️",
+      question: "Harjeet wants to make a craft using sharp scissors and blades. Is it safe to play with sharp objects?",
+      type: "safe-unsafe",
+      options: [
+        { text: "✅ SAFE", isCorrect: false, style: "safe-style" },
+        { text: "❌ UNSAFE", isCorrect: true, style: "unsafe-style" }
+      ],
+      rule: "Avoid touching pointed or sharp-edged objects like knives, blades, and scissors. They can cut you!"
+    },
+    {
+      zone: "🚦 ON THE ROAD",
+      emoji: "🚶‍♂️🦓",
+      question: "What are the black and white stripes painted on the road for safe crossing called?",
+      type: "mcq",
+      options: [
+        { text: "🦓 Zebra Crossing", isCorrect: true },
+        { text: "🐅 Tiger Path", isCorrect: false },
+        { text: "🛝 Playground Slide", isCorrect: false }
+      ],
+      rule: "Always cross the road at a Zebra Crossing! Look right, then left, and right again before crossing."
+    },
+    {
+      zone: "🚦 ON THE ROAD",
+      emoji: "🚦🟢",
+      question: "When the pedestrian light turns GREEN, what should we do?",
+      type: "mcq",
+      options: [
+        { text: "🛑 Stop and wait", isCorrect: false },
+        { text: "🚶 Cross the road safely", isCorrect: true },
+        { text: "⚽ Play football on the road", isCorrect: false }
+      ],
+      rule: "Red pedestrian light means STOP, and Green pedestrian light means GO!"
+    },
+    {
+      zone: "🚌 IN VEHICLES",
+      emoji: "🚌🙋‍♂️",
+      question: "Ravi puts his hand and head out of a moving school bus window. Is this safe?",
+      type: "safe-unsafe",
+      options: [
+        { text: "✅ SAFE", isCorrect: false, style: "safe-style" },
+        { text: "❌ UNSAFE", isCorrect: true, style: "unsafe-style" }
+      ],
+      rule: "Never lean out or put your hand out of a moving bus! Always stay seated and talk softly."
+    },
+    {
+      zone: "🏊 IN THE SWIMMING POOL",
+      emoji: "🛟🏊",
+      question: "Marcus is learning how to swim for the first time. What should he use?",
+      type: "mcq",
+      options: [
+        { text: "🛟 Floats or rubber tubes with an adult", isCorrect: true },
+        { text: "🌊 Swim alone in the deep end", isCorrect: false },
+        { text: "🏃 Run fast near the wet pool", isCorrect: false }
+      ],
+      rule: "Swim only in the presence of an adult and use floats or rubber tubes while learning!"
+    },
+    {
+      zone: "🏫 IN SCHOOL",
+      emoji: "🪜🚶‍♀️",
+      question: "Children in school are climbing the stairs. What safety rule should they follow?",
+      type: "mcq",
+      options: [
+        { text: "🏃 Push and race down the stairs", isCorrect: false },
+        { text: "🤝 Hold the railings and walk in a line", isCorrect: true },
+        { text: "🦘 Jump two steps at a time", isCorrect: false }
+      ],
+      rule: "Always hold the railings while climbing stairs and never push or shove each other!"
+    },
+    {
+      zone: "🏠 AT HOME",
+      emoji: "💊🩺",
+      question: "Should we ever take medicines on our own without asking a doctor or parent?",
+      type: "mcq",
+      options: [
+        { text: "🙅‍♂️ Never! Only when given by a doctor", isCorrect: true },
+        { text: "🍬 Yes, if they look like candy", isCorrect: false },
+        { text: "🤷‍♂️ Whenever we feel bored", isCorrect: false }
+      ],
+      rule: "Never take medicines unless prescribed by a doctor and given by an adult!"
+    },
+    {
+      zone: "🛝 IN THE PLAYGROUND",
+      emoji: "🌹🌵",
+      question: "While playing in the park, what should we stay away from?",
+      type: "mcq",
+      options: [
+        { text: "⚽ Soft rubber balls", isCorrect: false },
+        { text: "🌵 Thorny plants and barbed wires", isCorrect: true },
+        { text: "🛝 Playing nicely with friends", isCorrect: false }
+      ],
+      rule: "Play a safe game! Stay away from thorny plants, barbed wires, and never fight with friends."
+    },
+    {
+      zone: "🚌 IN VEHICLES",
+      emoji: "🚗💺",
+      question: "What must you always wear when travelling in a car?",
+      type: "mcq",
+      options: [
+        { text: "🪢 A Seat Belt", isCorrect: true },
+        { text: "🕶️ Sunglasses only", isCorrect: false },
+        { text: "🎒 A heavy school bag", isCorrect: false }
+      ],
+      rule: "Always wear a seat belt in a car, and wear a helmet when riding on a motorbike with an adult!"
+    },
+    {
+      zone: "🚦 ON THE ROAD",
+      emoji: "⚽🛣️",
+      question: "Vinay is chasing his football into the middle of the busy road. Is this safe?",
+      type: "safe-unsafe",
+      options: [
+        { text: "✅ SAFE", isCorrect: false, style: "safe-style" },
+        { text: "❌ UNSAFE", isCorrect: true, style: "unsafe-style" }
+      ],
+      rule: "Never play or run on the road! Always walk on the footpath."
+    },
+    {
+      zone: "🏠 AT HOME",
+      emoji: "🕯️🔥",
+      question: "Playing with matchsticks or candles is safe if we are careful.",
+      type: "mcq",
+      options: [
+        { text: "👍 True", isCorrect: false },
+        { text: "👎 False — They can cause burns!", isCorrect: true }
+      ],
+      rule: "False! Children must never play with matchsticks, candles, or gas stoves because they can cause burns."
+    },
+    {
+      zone: "🩹 FIRST AID",
+      emoji: "🤕👩‍⚕️",
+      question: "In case you get hurt while playing, what should you do?",
+      type: "mcq",
+      options: [
+        { text: "😢 Hide and cry quietly", isCorrect: false },
+        { text: "🗣️ Keep calm and inform an adult", isCorrect: true },
+        { text: "🏃 Keep running around", isCorrect: false }
+      ],
+      rule: "In case you are hurt, do not panic. Keep calm and inform an adult so you can get first-aid treatment!"
+    }
+  ];
+
+  // --- GAME STATE ---
+  let currentIndex = 0;
+  let score = 0;
+  let streak = 0;
+  let answered = false;
+
+  function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+  }
+
+  function startGame() {
+    initAudio();
+    playClickSound();
+    currentIndex = 0;
+    score = 0;
+    streak = 0;
+    updateStats();
+    showScreen('game-screen');
+    loadQuestion();
+  }
+
+  function updateStats() {
+    document.getElementById('score-val').textContent = score;
+    document.getElementById('streak-val').textContent = streak;
+    const pct = (currentIndex / questions.length) * 100;
+    document.getElementById('progress-fill').style.width = pct + '%';
+  }
+
+  function loadQuestion() {
+    answered = false;
+    const q = questions[currentIndex];
+    document.getElementById('zone-tag').textContent = q.zone;
+    document.getElementById('scene-emoji').textContent = q.emoji;
+    document.getElementById('question-text').textContent = `${currentIndex + 1}. ${q.question}`;
+
+    const grid = document.getElementById('options-grid');
+    grid.innerHTML = '';
+    grid.className = q.type === 'safe-unsafe' ? 'options-grid two-col' : 'options-grid';
+
+    q.options.forEach((opt) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option-btn ' + (opt.style || '');
+      btn.textContent = opt.text;
+      btn.onclick = () => selectAnswer(btn, opt.isCorrect);
+      grid.appendChild(btn);
+    });
+
+    const fb = document.getElementById('feedback-box');
+    fb.classList.remove('show', 'good', 'try-again');
+    updateStats();
+  }
+
+  function selectAnswer(clickedBtn, isCorrect) {
+    if (answered) return;
+    answered = true;
+
+    const q = questions[currentIndex];
+    const allBtns = document.querySelectorAll('.option-btn');
+    allBtns.forEach((btn, i) => {
+      btn.disabled = true;
+      if (q.options[i] && q.options[i].isCorrect) {
+        btn.classList.add('correct');
+      }
+    });
+
+    const fb = document.getElementById('feedback-box');
+    const title = document.getElementById('compliment-title');
+    const tip = document.getElementById('rule-tip');
+
+    if (isCorrect) {
+      score++;
+      streak++;
+      playCorrectSound();
+      launchConfetti(35);
+      const randomCompliment = goodCompliments[Math.floor(Math.random() * goodCompliments.length)];
+      title.textContent = randomCompliment;
+      fb.className = 'feedback-box show good';
+    } else {
+      streak = 0;
+      clickedBtn.classList.add('wrong');
+      playWrongSound();
+      const randomEnc = gentleEncouragements[Math.floor(Math.random() * gentleEncouragements.length)];
+      title.textContent = randomEnc;
+      fb.className = 'feedback-box show try-again';
+    }
+
+    tip.textContent = q.rule;
+    document.getElementById('next-btn').textContent =
+      currentIndex === questions.length - 1 ? 'See My Trophy! 🏆' : 'Next Challenge ➡️';
+
+    updateStats();
+  }
+
+  function nextQuestion() {
+    playClickSound();
+    currentIndex++;
+    if (currentIndex < questions.length) {
+      loadQuestion();
+    } else {
+      finishGame();
+    }
+  }
+
+  function finishGame() {
+    document.getElementById('progress-fill').style.width = '100%';
+    showScreen('end-screen');
+    playFanfareSound();
+    launchConfetti(120);
+
+    document.getElementById('final-score').textContent = `You earned ${score} out of ${questions.length} Stars! ⭐`;
+
+    const endTitle = document.getElementById('end-title');
+    const endCompliment = document.getElementById('end-compliment');
+
+    if (score >= 10) {
+      endTitle.textContent = "👑 Ultimate Safety Superstar!";
+      endCompliment.textContent = `Incredible job! You are a true Safety Champion who earned ${score}/${questions.length} stars and knows how to stay safe everywhere!`;
+    } else if (score >= 7) {
+      endTitle.textContent = "🌟 Great Safety Helper!";
+      endCompliment.textContent = `Well done! You earned ${score}/${questions.length} stars and already know so many important safety rules. Play again to get all ${questions.length} stars!`;
+    } else {
+      endTitle.textContent = "🦸‍♂️ Junior Safety Explorer!";
+      endCompliment.textContent = `Good effort! You earned ${score}/${questions.length} stars. Every superstar learns by practicing—play one more time to earn even more stars!`;
+    }
+  }
+
+  // --- CONFETTI EFFECT ---
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function launchConfetti(count) {
+    const colors = ['#facc15', '#4ade80', '#38bdf8', '#f472b6', '#a855f7', '#fb923c'];
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: -20,
+        size: Math.random() * 10 + 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 4 + 2,
+        speedX: (Math.random() - 0.5) * 4,
+        rot: Math.random() * 360,
+        rotSpeed: (Math.random() - 0.5) * 10
+      });
+    }
+  }
+
+  function animateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach((p, index) => {
+      p.y += p.speedY;
+      p.x += p.speedX;
+      p.rot += p.rotSpeed;
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rot * Math.PI) / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+      ctx.restore();
+
+      if (p.y > canvas.height + 20) {
+        particles.splice(index, 1);
+      }
+    });
+    requestAnimationFrame(animateConfetti);
+  }
+  animateConfetti();
+</script>
+</body>
+</html>
+
